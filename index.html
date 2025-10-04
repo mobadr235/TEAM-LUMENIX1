@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINEX - NASA Space Apps</title>
+  <style>
+    /*
+      ====================================
+      UPDATED CSS FOR SHARPER, SMARTER AND MORE PROMINENT HEADER CARD
+      ====================================
+    */
+
+    /* 1. Ensure the logo in the nav bar is still small and clean */
+    nav .logo-image {
+      height: 30px; /* Adjust height to fit nicely in the nav bar */
+      width: auto;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    
+    /* Hiding the text that duplicates the image in the nav */
+    nav .logo span {
+        display: none; 
+    }
+
+    /* 2. Styles for the new "Header Card" */
+    .header-card {
+      display: flex; /* Use flexbox to center content */
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px; /* Padding around the image inside the card */
+      background: rgba(255, 215, 0, 0.08); /* Slightly visible golden background */
+      border: 1px solid gold; /* Golden border */
+      border-radius: 15px; /* Slightly rounded corners for a card look */
+      margin: 40px auto 60px auto; /* Margin top/bottom, auto left/right for centering */
+      max-width: 600px; /* Max width for the card */
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); /* Stronger gold glow */
+      transition: all 0.4s ease; /* Smooth transition for hover effect */
+    }
+
+    .header-card:hover {
+        transform: translateY(-5px) scale(1.01); /* Lift and slightly enlarge on hover */
+        box-shadow: 0 0 35px rgba(255, 215, 0, 0.6); /* Even stronger glow on hover */
+    }
+
+    .header-card img {
+      max-width: 90%; /* Make the image fit within the card with some padding */
+      height: auto;
+      display: block;
+      border-radius: 10px; /* Slightly rounded corners for the image itself */
+    }
+
+    /* Repurpose the old .hero style for a new .intro section */
+    .intro {
+      text-align: center;
+      padding: 40px 20px; /* Reduced padding from 80px to make it less bulky */
+    }
+
+    .intro h1 {
+      font-size: 2.5rem;
+      color: gold;
+      margin-bottom: 20px;
+    }
+
+    .intro button {
+      padding: 12px 25px;
+      background: transparent;
+      border: 2px solid gold;
+      color: gold;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .intro button:hover {
+      background: gold;
+      color: black;
+    }
+    /*
+      ====================================
+      END OF UPDATED CSS
+      ====================================
+    */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      font-size: 1.05rem;
+      background: black;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* ====== STARFIELD ANIMATION SETUP ====== */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: gold;
+      border-radius: 50%;
+      box-shadow: 0 0 7px gold;
+      opacity: 0;
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+    /* ============================================== */
+
+
+    /* ====== NAVBAR ====== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #111;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: gold;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: gold;
+    }
+
+    /* ====== SECTIONS ====== */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* ====== UPDATED STYLES FOR BUBBLE HEADINGS ====== */
+    section h2 {
+      font-size: 1.8rem;
+      color: white;
+      text-align: center;
+      padding: 10px 30px;
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.15);
+      border: 2px solid gold;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 15px gold;
+      transition: all 0.3s ease;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 40px; 
+    }
+    
+    section h2:hover {
+        background: rgba(255, 215, 0, 0.25);
+        box-shadow: 0 0 20px gold;
+        transform: scale(1.05);
+    }
+    /* ============================================== */
+
+
+    /* ABOUT */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+      color: #ccc;
+    }
+    
+    .about-image {
+        flex: 1;
+        min-width: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+
+
+    /* METHOD */
+    #method .content-wrapper {
+      display: flex;
+      flex-wrap: wrap; 
+      gap: 30px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    
+    .steps {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      min-width: 300px;
+      max-width: 700px;
+    }
+
+    .step {
+      border: 1px solid gold;
+      background: rgba(255, 215, 0, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      width: 100%;
+      text-align: left;
+      transition: 0.3s;
+      color: #ccc;
+    }
+
+    .step:hover {
+      background: rgba(255, 215, 0, 0.2);
+    }
+
+    .method-image {
+      flex: 1; 
+      min-width: 250px;
+      max-width: 350px;
+      text-align: center;
+    }
+    
+    .method-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* RESULTS & COMPARISON SECTION STYLES */
+    .results-comparison-container {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+        padding: 20px;
+        background: rgba(255, 215, 0, 0.05);
+        border: 1px solid gold;
+        border-radius: 12px;
+    }
+
+    .comparison-text {
+        flex: 2;
+        min-width: 300px;
+        max-width: 600px;
+        color: #ccc;
+        line-height: 1.6;
+    }
+
+    .comparison-image {
+        flex: 1;
+        min-width: 250px;
+        max-width: 400px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .comparison-image img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #333;
+    }
+
+    @media (max-width: 768px) {
+        .results-comparison-container {
+            flex-direction: column;
+            align-items: center;
+        }
+        .comparison-text, .comparison-image {
+            max-width: 100%;
+        }
+    }
+
+
+    /* RESULTS - Specific styling for the summary box */
+    .results-summary {
+        width: 100%;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: rgba(255, 215, 0, 0.1);
+        border: 1px solid gold;
+        border-radius: 12px;
+        color: #ccc;
+    }
+    .results-summary h3 {
+        color: gold;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+
+    .results-images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1000px; 
+      margin-top: 40px;
+    }
+
+    .results-images img {
+      flex: 1 1 200px;
+      max-width: 31%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #333; 
+    }
+    
+    @media (max-width: 700px) {
+        .results-images img {
+            max-width: 48%;
+        }
+    }
+    @media (max-width: 500px) {
+        .results-images img {
+            max-width: 100%;
+        }
+    }
+
+    /* New style for Conclusion and Impact section */
+    .conclusion-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: flex-start;
+        justify-content: center;
+        color: #ccc;
+        text-align: left;
+    }
+
+    .conclusion-content .text-area {
+        flex: 2;
+        min-width: 300px;
+        max-width: 700px;
+    }
+
+    .conclusion-content .image-area {
+        flex: 1;
+        min-width: 250px;
+        max-width: 350px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .conclusion-content .image-area img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #333;
+    }
+    
+    /* TEAM */
+    .team {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .member {
+      text-align: center;
+      width: 150px;
+    }
+
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid gold;
+      margin: auto;
+      margin-bottom: 10px;
+      object-fit: cover;
+    }
+
+    .member p {
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      border-top: 1px solid #333;
+      margin-top: 40px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars">
+    <div class="star" style="top: 10%; left: 80%; animation-duration: 4s; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 50%; left: 30%; animation-duration: 6s; animation-delay: 1.2s;"></div>
+    <div class="star" style="top: 75%; left: 10%; animation-duration: 3s; animation-delay: 0s;"></div>
+    <div class="star" style="top: 20%; left: 55%; animation-duration: 5s; animation-delay: 2s;"></div>
+    <div class="star" style="top: 85%; left: 65%; animation-duration: 7s; animation-delay: 3.5s;"></div>
+    <div class="star" style="top: 35%; left: 5%; animation-duration: 4.5s; animation-delay: 1.8s;"></div>
+    <div class="star" style="top: 60%; left: 90%; animation-duration: 5.5s; animation-delay: 0.8s;"></div>
+    <div class="star" style="top: 5%; left: 40%; animation-duration: 3.8s; animation-delay: 2.5s;"></div>
+    <div class="star" style="top: 95%; left: 45%; animation-duration: 6.2s; animation-delay: 4.1s;"></div>
+    <div class="star" style="top: 30%; left: 70%; animation-duration: 4.8s; animation-delay: 1s;"></div>
+
+    <div class="star" style="top: 25%; left: 15%; animation-duration: 5s; animation-delay: 4.5s;"></div>
+    <div class="star" style="top: 70%; left: 88%; animation-duration: 3.5s; animation-delay: 0.2s;"></div>
+    <div class="star" style="top: 55%; left: 45%; animation-duration: 4s; animation-delay: 2.8s;"></div>
+    <div class="star" style="top: 8%; left: 20%; animation-duration: 6s; animation-delay: 5s;"></div>
+    <div class="star" style="top: 40%; left: 95%; animation-duration: 7s; animation-delay: 1.5s;"></div>
+    <div class="star" style="top: 65%; left: 25%; animation-duration: 4.2s; animation-delay: 3.2s;"></div>
+    <div class="star" style="top: 15%; left: 5%; animation-duration: 5.8s; animation-delay: 0.7s;"></div>
+    <div class="star" style="top: 80%; left: 50%; animation-duration: 3.3s; animation-delay: 4s;"></div>
+    <div class="star" style="top: 45%; left: 78%; animation-duration: 5.3s; animation-delay: 2.3s;"></div>
+    <div class="star" style="top: 90%; left: 35%; animation-duration: 6.5s; animation-delay: 1.7s;"></div>
+  </div>
+  <nav>
+    <div class="logo">
+      <img src="1000160731.jpg" alt="LUMINEX Logo" class="logo-image">
+      <span>HUNTING FOR EXOPLANETS</span>
+    </div>
+    <ul>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#method">METHOD</a></li>
+      <li><a href="#comparison">COMPARISON</a></li>
+      <li><a href="#results">RESULTS</a></li>
+      <li><a href="#conclusion">CONCLUSION</a></li>
+    </ul>
+  </nav>
+
+  <section class="header-card">
+    <img src="1000160731.jpg" alt="Hunting for Exoplanets - LUMINEX">
+  </section>
+  <section class="intro">
+    <h1>EXPLORING BEYOND OUR SOLAR SYSTEM</h1>
+    <button onclick="window.location.href='https://luminex.streamlit.app/'">EXPLORE PROJECT</button>
+  </section>
+
+  <section id="about">
+    <h2>ABOUT THE PROJECT</h2>
+    <div class="about">
+      <div class="about-text">
+        <p>
+          The search for exoplanets is crucial for understanding planetary systems beyond our own. However, the data collected by missions like TESS is noisy and contains many false positives, making accurate classification a challenge.
+        </p>
+        <p>
+          <strong>The problem is:</strong> How can we use AI to effectively separate true exoplanet signals 
+          from astrophysical or instrumental false positives?
+        </p>
+        <p>
+          This is significant because misclassification can waste observational resources and delay scientific discovery. 
+          A robust AI solution will streamline candidate validation, enabling scientists to focus on the most promising signals.
+        </p>
+        <p>
+          The challenge in this project lies in the complexity of the data coming from the TESS satellite, as it is filled with noise. However, with the help of our AI model, we were able to achieve an accuracy exceeding 85%, which is what distinguishes our project from others
+        </p>
+      </div>
+      <div class="about-image">
+        <img src="1000160438.jpg" alt="Eyes on Exoplanets project image">
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>METHOD</h2>
+    <div class="content-wrapper">
+      <div class="steps">
+        <div class="step">
+          <strong>1. Data Preparation:</strong><br>
+          • Data Import: The dataset was loaded using pandas. Data preprocessing included handling
+          categorical values and scaling numerical features.<br>
+          • Filtering & Balancing: Only two classes were kept: PC (Planet Candidate) and FP (False
+          Positive). The smaller class was downsampled to balance the dataset.<br>
+          • Feature Engineering: Metadata, identifiers, and coordinates (such as toi, rowid, rastr, decstr)
+          were dropped. Features were scaled using StandardScaler and labels were encoded with
+          LabelEncoder.
+        </div>
+        <div class="step">
+          <strong>2. Classical Machine Learning Models Tested:</strong><br>
+          • Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, Support Vector Classifier
+          (SVC), K-Nearest Neighbors, XGBoost.<br>
+          • Cross-validation and hyperparameter tuning were applied using GridSearchCV with StratifiedKFold.
+        </div>
+        <div class="step">
+          <strong>3. Deep Learning Approach (MLP):</strong><br>
+          • A Neural Network classifier was implemented using TensorFlow/Keras.<br>
+          • Cross-validation tuning with different architectures was performed.
+        </div>
+        <div class="step">
+          <strong>4. Model Evaluation & Selection:</strong><br>
+          • Metrics: Accuracy, Precision, Recall, F1-Score, ROC-AUC.<br>
+          • Models were compared visually using bar charts and performance plots.<br>
+          • The best-performing model was identified and saved using joblib for later reuse.
+        </div>
+        <div class="step">
+          <strong>5. Comparison & Integration:</strong><br>
+          • Performance was compared against classical ML models.<br>
+          • Plots of learning curves and metrics were generated.
+        </div>
+      </div>
+      <div class="method-image">
+        <img src="1000160442.jpg" alt="Project Workflow Steps Infographic">
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <h2>The Comparison between our two Ai models</h2>
+    <div class="results-comparison-container">
+        <div class="comparison-image">
+            <img src="1000160713.jpg" alt="1000160713.jpg">
+        </div>
+        <div class="comparison-text">
+            <h3>🔹 Key Comparison Points</h3>
+            <p>
+              Gradient Boosting slightly outperformed the MLP in terms of overall ROC-AUC and F1 score, indicating a better overall balance and ranking quality.
+            </p>
+            <p>
+              The MLP had the highest recall (approx 96%), making it highly valuable for scientific discovery, as minimizing missed true planets (false negatives) is critical.
+            </p>
+            <p>
+              Conclusion: Both approaches successfully distinguish between planet candidates and false positives in the TESS dataset, with excellent performance (F1 > 90%) achieved by the top models.
+            </p>
+            <br>
+        </div>
+    </div>
+  </section>
+  <section id="results">
+    <h2>RESULTS</h2>
+    <div class="results">
+      <div class="results-summary">
+        <h3>Project's Results Summary and Evaluation</h3>
+        <p>We can sum up our project's results that we got from our machine learning and deep learning models as so:</p>
+        
+        <h4>MLP (Neural Network):</h4>
+        <ul>
+          <li>The MLP model showed overall good classification performance with an AUC of 0.813 and excellent performance on the precision–recall metric (AP = 0.932).</li>
+          <li>However, training and validation curves indicated mild to moderate overfitting, suggesting the model could benefit from additional regularization or data augmentation.</li>
+        </ul>
+
+        <h4>Best Performing Classical Models:</h4>
+        <ul>
+          <li>Among the traditional machine learning models, Gradient Boosting and Random Forest achieved the most consistent and balanced performance across key metrics (Accuracy, Recall, F1-score, and AUC).</li>
+        </ul>
+      </div>
+
+      <div class="results-images">
+        <img src="1.jpg" alt="Training vs Validation Loss">
+        <img src="2.jpg" alt="Training vs Validation Accuracy">
+        <img src="3.jpg" alt="Precision-Recall Curve (Placeholder)">
+        <img src="4.jpg" alt="ROC Curve (Placeholder)">
+        <img src="1000160534.jpg" alt="Precision-Recall Curves">
+        <img src="1000160532.jpg" alt="ROC Curves (Tuned Models)">
+      </div>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <h2>Conclusion and Impact</h2>
+    <div class="conclusion-content">
+        <div class="image-area">
+            <img src="1000160897.jpg" alt="AI Telescope finding Exoplanets">
+        </div>
+        <div class="text-area">
+            <p>
+                These results highlight the strength of our dual-approach methodology. By combining deep learning and classical machine learning, Luminex provides a reliable and scalable framework that helps astronomers reduce false positives and focus on true exoplanet candidates. This not only accelerates the process of planetary validation but also saves researchers valuable time, supporting future space missions and discoveries.
+            </p>
+        </div>
+    </div>
+  </section>
+  <section>
+    <h2>THE TEAM</h2>
+    <div class="team">
+      <div class="member">
+        <img src="tasneem.jpg" alt="Tasneem Abdallah"> 
+        <strong>Tasneem Abdallah</strong>
+        <p>Team Leader</p>
+      </div>
+      <div class="member">
+        <img src="mariam.jpg" alt="Mariam Tawfik">
+        <strong>Mariam Tawfik</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="menna.jpg" alt="Menna Emam">
+        <strong>Menna Emam</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="mostafa.jpg" alt="Mostafa Sameh">
+        <strong>Mostafa Sameh</strong>
+        <p>Member</p>
+      </div>
+      <div class="member">
+        <img src="mohamed.jpg" alt="Mohamed Yasser">
+        <strong>Mohamed Yasser</strong>
+        <p>Member</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>CONTACT</h2>
+    <p>Email: <a href="mailto:tasneemabdallah888@gmail.com">tasneemabdallah888@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 LUMINEX Team - NASA Space Apps</p>
+  </footer>
+</body>
+</html>
